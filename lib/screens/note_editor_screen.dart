@@ -39,6 +39,14 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
 
   void _saveNote() {
     if (_formKey.currentState!.validate()) {
+      // Validate empty title
+      if (_titleController.text.trim().isEmpty) {
+         ScaffoldMessenger.of(context).showSnackBar(
+           const SnackBar(content: Text("A title is required.")),
+         );
+         return;
+      }
+      
       final now = DateTime.now();
 
       if (widget.note == null) {
@@ -68,16 +76,19 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isEditing = widget.note != null;
-
+    final theme = Theme.of(context);
+    
     return Scaffold(
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
-        title: Text(isEditing ? 'Edit Note' : 'New Note'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.check),
-            onPressed: _saveNote,
-            tooltip: 'Save Note',
+          Padding(
+            padding: const EdgeInsets.only(right: 8.0),
+            child: TextButton.icon(
+              icon: const Icon(Icons.check),
+              label: const Text('Save'),
+              onPressed: _saveNote,
+            ),
           ),
         ],
       ),
@@ -87,72 +98,84 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  // Title Input (Huge, Document Style)
                   TextFormField(
                     controller: _titleController,
-                    decoration: const InputDecoration(
-                      labelText: 'Title',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.title),
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
                     ),
-                    validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a title';
-                      }
-                      return null;
-                    },
+                    decoration: const InputDecoration(
+                      hintText: 'Document Title',
+                      border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                    ),
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: 20),
-                  DropdownButtonFormField<String>(
-                    value: _selectedCategory,
-                    decoration: const InputDecoration(
-                      labelText: 'Category',
-                      border: OutlineInputBorder(),
-                      prefixIcon: Icon(Icons.category),
+                  const SizedBox(height: 16),
+                  
+                  // Category ChoiceChips (replaces Dropdown)
+                  SizedBox(
+                    height: 50,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: _categories.length,
+                      itemBuilder: (context, index) {
+                        final category = _categories[index];
+                        final isSelected = _selectedCategory == category;
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 8.0),
+                          child: ChoiceChip(
+                            label: Text(category),
+                            selected: isSelected,
+                            onSelected: (selected) {
+                              if (selected) {
+                                setState(() {
+                                  _selectedCategory = category;
+                                });
+                              }
+                            },
+                            showCheckmark: false,
+                            selectedColor: theme.colorScheme.primaryContainer,
+                            labelStyle: TextStyle(
+                              color: isSelected
+                                  ? theme.colorScheme.onPrimaryContainer
+                                  : theme.colorScheme.onSurfaceVariant,
+                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(24),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                    items: _categories.map((category) {
-                      return DropdownMenuItem(
-                        value: category,
-                        child: Text(category),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() {
-                          _selectedCategory = value;
-                        });
-                      }
-                    },
                   ),
-                  const SizedBox(height: 20),
+                  
+                  const SizedBox(height: 24),
+                  
+                  // Description Input (Canvas Style)
                   TextFormField(
                     controller: _descriptionController,
-                    decoration: const InputDecoration(
-                      labelText: 'Description',
-                      border: OutlineInputBorder(),
-                      alignLabelWithHint: true,
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      height: 1.5,
                     ),
-                    maxLines: 12,
+                    decoration: const InputDecoration(
+                      hintText: 'Start typing your notes here...',
+                      border: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                    ),
+                    maxLines: null, // Grows infinitely
+                    keyboardType: TextInputType.multiline,
                     validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return 'Please enter a description';
-                      }
+                       // We don't want to enforce a description, sometimes users just want a titled note
                       return null;
                     },
-                  ),
-                  const SizedBox(height: 32),
-                  FilledButton.icon(
-                    onPressed: _saveNote,
-                    icon: const Icon(Icons.save_rounded),
-                    label: const Text('Save Note'),
-                    style: FilledButton.styleFrom(
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                    ),
                   ),
                 ],
               ),

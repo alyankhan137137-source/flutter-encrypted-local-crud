@@ -1,9 +1,4 @@
-- `[x]` Update pubspec.yaml with required dependencies
-- `[x]` Configure Android build.gradle for minSDK (for flutter_secure_storage)
-- `[x]` Create data models (`lib/models/note.dart`)
-- `[x]` Create services (`lib/services/secure_storage_service.dart`, `lib/services/hive_service.dart`)
-- `[x]` Create widgets (`lib/widgets/note_card.dart`)
-- `[x]` Create screens (`lib/screens/home_screen.dart`, `lib/screens/note_editor_screen.dart`)
-- `[x]` Update main entry point (`lib/main.dart`)
-- `[x]` Run pub get and build_runner
-- `[x]` Verify application builds correctly
+- `[x]` Update Theme in `lib/main.dart`
+- `[x]` Overhaul `NoteEditorScreen` to a document-style UI
+- `[x]` Upgrade `HomeScreen` with SliverAppBar
+- `[x]` Redesign `NoteCard` for a flat, modern aesthetic
