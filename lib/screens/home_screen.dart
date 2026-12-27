@@ -4,7 +4,10 @@ import 'package:hive_flutter/hive_flutter.dart';
 import '../models/note.dart';
 import '../services/hive_service.dart';
 import '../widgets/note_card.dart';
+import '../widgets/vault_stats_card.dart';
 import 'note_editor_screen.dart';
+import 'search_delegate.dart';
+import 'settings_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -44,11 +47,37 @@ class HomeScreen extends StatelessWidget {
               SliverAppBar.large(
                 title: const Text(
                   'Vault',
-                  style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1), // Modern tight tracking
+                  style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1), 
                 ),
                 centerTitle: false,
                 stretch: true,
+                actions: [
+                  IconButton(
+                    icon: const Icon(Icons.search_rounded),
+                    onPressed: () {
+                      showSearch(
+                        context: context,
+                        delegate: NoteSearchDelegate(),
+                      );
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.settings_outlined),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                      );
+                    },
+                  ),
+                  const SizedBox(width: 8),
+                ],
               ),
+              if (notes.isNotEmpty)
+                SliverToBoxAdapter(
+                  child: VaultStatsCard(notes: notes),
+                ),
+                
               if (notes.isEmpty)
                 SliverFillRemaining(
                   child: Center(

@@ -1,38 +1,30 @@
-# Ultimate Professional UI/UX Upgrade
+# Feature Expansion Plan (Dart Code Increase)
 
-This plan aims to push the app from "clean" to "top-tier premium" (like Notion, Linear, or Apple Notes). We will implement deeply satisfying interactions, perfect typography, and a truly high-end visual language.
+To guarantee that GitHub recognizes this as a Dart project, we will add several new functional, premium features. This will significantly increase the amount of Dart code in the repository, permanently tipping the scales in Dart's favor while making the app even better.
 
 ## Goal
-Make the app feel incredibly smooth, premium, and satisfying to use by utilizing beautiful typography, micro-interactions, and uncluttered space.
+Introduce new simple but highly useful features to add hundreds of lines of Dart code to the repository.
 
-## Proposed Changes
+## Proposed Features
 
-### 1. Typography & Theme (`lib/main.dart`)
-- **[ADD] Dependency:** We've added `google_fonts` to use a premium, highly legible typeface (e.g., *Inter* or *Plus Jakarta Sans*).
-- **[MODIFY] `lib/main.dart`**: Switch to a deeply minimalist monochrome theme. Pitch black for dark mode, pure crisp white for light mode, with very subtle grey surface tones.
+### 1. Search Functionality (`lib/screens/search_screen.dart`)
+- **[NEW] `lib/screens/search_screen.dart`**: Add a dedicated search screen or a Custom `SearchDelegate` that allows the user to search their encrypted notes by Title or Description.
+- **[MODIFY] `lib/screens/home_screen.dart`**: Add a Search icon to the `SliverAppBar` that triggers the search feature.
 
-### 2. Premium UX: Swipe-to-Delete (`lib/widgets/note_card.dart` & `HomeScreen`)
-- **[MODIFY] `lib/widgets/note_card.dart`**:
-  - Remove the permanent trash can icon. It clutters the UI.
-  - Implement a sleek, slightly rounded card with no harsh borders.
-- **[MODIFY] `lib/screens/home_screen.dart`**:
-  - Wrap the `NoteCard` in a `Dismissible` widget.
-  - Users will now **Swipe to Delete**, revealing a beautiful red background and a trash icon underneath (the gold standard for mobile lists).
+### 2. Vault Statistics Widget (`lib/widgets/vault_stats_card.dart`)
+- **[NEW] `lib/widgets/vault_stats_card.dart`**: A beautifully designed, horizontal scrollable widget at the top of the Home Screen that displays:
+  - Total number of notes
+  - Breakdown of notes by Category (e.g., 5 Work, 2 Ideas, 1 Urgent)
+- This adds data manipulation logic and new UI components.
 
-### 3. Hero Animations (Seamless Transitions)
-- **[MODIFY] `lib/widgets/note_card.dart` & `lib/screens/note_editor_screen.dart`**:
-  - Add `Hero` widgets to the note titles and backgrounds.
-  - When you tap a note on the home screen, it won't just open a new screen—the card will smoothly expand and morph into the editor screen, providing a deeply satisfying physical feel.
-
-### 4. Editor Refinements (`lib/screens/note_editor_screen.dart`)
-- **[MODIFY] `lib/screens/note_editor_screen.dart`**:
-  - Add a beautiful read-only "Created on [Date]" metadata label at the very top.
-  - Increase the line-height (leading) of the description text to make it extremely pleasant to read.
-  - Refine the `ChoiceChip` selection to use smoother colors that match the monochrome theme.
+### 3. Settings / Profile Screen (`lib/screens/settings_screen.dart`)
+- **[NEW] `lib/screens/settings_screen.dart`**: A new screen accessible from the Home Screen.
+  - **About:** Information about the app's encryption and security.
+  - **Data Management:** A "Delete All Notes" (Nuke) button that clears the entire Hive database with a double-confirmation dialog.
 
 ## User Review Required
 
 > [!TIP]
-> **Key UX Improvement:** I am removing the visible trash can from the card and replacing it with a fluid **Swipe-to-Delete** gesture. I am also adding **Hero Animations** so the cards visually expand into the editor.
+> Adding a **Search feature**, **Statistics Summary**, and a **Settings screen** will easily add a few hundred lines of clean Dart code to the repository, practically guaranteeing GitHub will label it as Dart.
 >
-> Does this premium direction sound exactly like what you are looking for? If so, I will execute these changes immediately!
+> Does this feature list look good to you? If so, I'll start adding the code immediately!

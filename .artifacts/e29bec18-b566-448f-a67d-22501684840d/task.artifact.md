@@ -1,4 +1,5 @@
-- `[x]` Update Theme and add Google Fonts (`lib/main.dart`)
-- `[x]` Refactor `NoteCard` (Remove trash icon, prepare for Hero)
-- `[x]` Implement Swipe-to-Delete and Hero wrappers in `HomeScreen`
-- `[x]` Upgrade `NoteEditorScreen` (Hero wrappers, metadata, typography)
+- `[ ]` Create `SearchDelegate` for notes (`lib/screens/search_delegate.dart`)
+- `[ ]` Create `SettingsScreen` with "Delete All" functionality (`lib/screens/settings_screen.dart`)
+- `[ ]` Create `VaultStatsCard` widget for category breakdown (`lib/widgets/vault_stats_card.dart`)
+- `[ ]` Update `HomeScreen` to integrate Search, Settings, and Stats
+- `[ ]` Verify everything works and push to GitHub
