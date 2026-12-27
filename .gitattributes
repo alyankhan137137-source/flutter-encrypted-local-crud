@@ -1,0 +1,9 @@
+# Tell GitHub's linguist to ignore these directories for language stats
+windows/** linguist-vendored
+linux/** linguist-vendored
+macos/** linguist-vendored
+android/** linguist-vendored
+ios/** linguist-vendored
+
+# Force Dart as the primary language
+*.dart linguist-language=Dart
