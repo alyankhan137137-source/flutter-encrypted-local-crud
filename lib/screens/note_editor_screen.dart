@@ -133,12 +133,18 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                       type: MaterialType.transparency,
                       child: TextFormField(
                         controller: _titleController,
-                        style: theme.textTheme.headlineLarge?.copyWith(
+                        style: theme.textTheme.displaySmall?.copyWith(
                           fontWeight: FontWeight.w800,
-                          letterSpacing: -1,
+                          letterSpacing: -1.5,
+                          color: theme.colorScheme.onSurface,
                         ),
-                        decoration: const InputDecoration(
+                        decoration: InputDecoration(
                           hintText: 'Title',
+                          hintStyle: theme.textTheme.displaySmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -1.5,
+                            color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
+                          ),
                           border: InputBorder.none,
                           focusedBorder: InputBorder.none,
                           enabledBorder: InputBorder.none,
@@ -152,7 +158,7 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                   
                   // Category ChoiceChips
                   SizedBox(
-                    height: 40,
+                    height: 36,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
@@ -174,17 +180,21 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                               }
                             },
                             showCheckmark: false,
-                            selectedColor: theme.colorScheme.onSurface,
-                            backgroundColor: theme.colorScheme.onSurface.withValues(alpha: 0.05),
-                            side: BorderSide.none,
+                            selectedColor: theme.colorScheme.primary.withValues(alpha: 0.15), // Subtle blue tint
+                            backgroundColor: Colors.transparent,
+                            side: BorderSide(
+                              color: isSelected 
+                                ? theme.colorScheme.primary.withValues(alpha: 0.5) 
+                                : theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+                            ),
                             labelStyle: TextStyle(
                               color: isSelected
-                                  ? theme.colorScheme.surface
-                                  : theme.colorScheme.onSurface,
-                              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                                  ? theme.colorScheme.primary
+                                  : theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                              fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                             ),
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
+                              borderRadius: BorderRadius.circular(10),
                             ),
                           ),
                         );
@@ -192,7 +202,9 @@ class _NoteEditorScreenState extends State<NoteEditorScreen> {
                     ),
                   ),
                   
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 24),
+                  Divider(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2)),
+                  const SizedBox(height: 16),
                   
                   // Description Input
                   TextFormField(

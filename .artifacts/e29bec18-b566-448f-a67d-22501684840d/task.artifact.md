@@ -1,4 +1,4 @@
-- `[ ]` Fix nested `Hero` crash in `lib/screens/note_editor_screen.dart`
-- `[ ]` Overhaul `lib/main.dart` theme to a Premium Deep Blue aesthetic
-- `[ ]` Polish `NoteCard` and `VaultStatsCard` to match the $50 app feel
-- `[ ]` Verify application runs without crashes
+- `[ ]` Upgrade the `FloatingActionButton` in `HomeScreen` to a premium style
+- `[ ]` Redesign the Empty State in `HomeScreen` (better icons, layout, typography)
+- `[ ]` Refine the `NoteEditorScreen` (typography hierarchy, divider, subtle choice chips)
+- `[ ]` Verify changes and restart application
