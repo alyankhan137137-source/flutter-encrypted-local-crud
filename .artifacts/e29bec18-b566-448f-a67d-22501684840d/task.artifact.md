@@ -1,4 +1,4 @@
-- `[x]` Update Theme in `lib/main.dart`
-- `[x]` Overhaul `NoteEditorScreen` to a document-style UI
-- `[x]` Upgrade `HomeScreen` with SliverAppBar
-- `[x]` Redesign `NoteCard` for a flat, modern aesthetic
+- `[x]` Update Theme and add Google Fonts (`lib/main.dart`)
+- `[x]` Refactor `NoteCard` (Remove trash icon, prepare for Hero)
+- `[x]` Implement Swipe-to-Delete and Hero wrappers in `HomeScreen`
+- `[x]` Upgrade `NoteEditorScreen` (Hero wrappers, metadata, typography)

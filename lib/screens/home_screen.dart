@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../models/note.dart';
 import '../services/hive_service.dart';
@@ -9,11 +10,14 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
   void _deleteNoteWithUndo(BuildContext context, Note note) {
+    HapticFeedback.mediumImpact(); // Satisfying physical feedback
     HiveService.deleteNote(note.id);
+    ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: const Text('Note deleted'),
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         action: SnackBarAction(
           label: 'UNDO',
           onPressed: () {
@@ -35,13 +39,15 @@ class HomeScreen extends StatelessWidget {
             ..sort((a, b) => b.timestamp.compareTo(a.timestamp)); // Newest first
 
           return CustomScrollView(
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()), // Smooth iOS feel
             slivers: [
               SliverAppBar.large(
                 title: const Text(
                   'Vault',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                  style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: -1), // Modern tight tracking
                 ),
                 centerTitle: false,
+                stretch: true,
               ),
               if (notes.isEmpty)
                 SliverFillRemaining(
@@ -50,15 +56,16 @@ class HomeScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
-                          Icons.article_outlined,
-                          size: 80,
-                          color: Theme.of(context).colorScheme.outlineVariant,
+                          Icons.edit_note_rounded,
+                          size: 64,
+                          color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.2),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'Your vault is empty.',
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                color: Theme.of(context).colorScheme.outline,
+                          'No notes yet',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.5),
+                                fontWeight: FontWeight.w600,
                               ),
                         ),
                       ],
@@ -89,7 +96,6 @@ class HomeScreen extends StatelessWidget {
                                     builder: (_) => NoteEditorScreen(note: note),
                                   ),
                                 ),
-                                onDelete: () => _deleteNoteWithUndo(context, note),
                               );
                             },
                             childCount: notes.length,
@@ -103,15 +109,32 @@ class HomeScreen extends StatelessWidget {
                             final note = notes[index];
                             return Padding(
                               padding: const EdgeInsets.only(bottom: 12.0),
-                              child: NoteCard(
-                                note: note,
-                                onTap: () => Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => NoteEditorScreen(note: note),
+                              child: Dismissible(
+                                key: Key(note.id),
+                                direction: DismissDirection.endToStart,
+                                onDismissed: (direction) => _deleteNoteWithUndo(context, note),
+                                background: Container(
+                                  alignment: Alignment.centerRight,
+                                  padding: const EdgeInsets.only(right: 24.0),
+                                  decoration: BoxDecoration(
+                                    color: Colors.redAccent,
+                                    borderRadius: BorderRadius.circular(20),
+                                  ),
+                                  child: const Icon(
+                                    Icons.delete_outline_rounded,
+                                    color: Colors.white,
+                                    size: 28,
                                   ),
                                 ),
-                                onDelete: () => _deleteNoteWithUndo(context, note),
+                                child: NoteCard(
+                                  note: note,
+                                  onTap: () => Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => NoteEditorScreen(note: note),
+                                    ),
+                                  ),
+                                ),
                               ),
                             );
                           },
@@ -127,6 +150,7 @@ class HomeScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
+          HapticFeedback.lightImpact();
           Navigator.push(
             context,
             MaterialPageRoute(
@@ -134,8 +158,11 @@ class HomeScreen extends StatelessWidget {
             ),
           );
         },
-        elevation: 2,
-        child: const Icon(Icons.edit_document),
+        elevation: 0,
+        backgroundColor: Theme.of(context).colorScheme.onSurface,
+        foregroundColor: Theme.of(context).colorScheme.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: const Icon(Icons.add_rounded, size: 28),
       ),
     );
   }

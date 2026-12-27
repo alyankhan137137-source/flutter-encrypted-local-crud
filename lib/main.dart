@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'services/hive_service.dart';
 import 'screens/home_screen.dart';
 
@@ -23,8 +24,10 @@ class VaultNotesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // A sophisticated Slate/Charcoal palette
-    const seedColor = Color(0xFF475569); // Slate 600
+    // Ultra-premium minimalist monochrome palette
+    const seedColor = Color(0xFF171717); // Almost black
+
+    final textTheme = GoogleFonts.interTextTheme();
 
     return MaterialApp(
       title: 'Vault Notes',
@@ -33,37 +36,34 @@ class VaultNotesApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.light,
-          surface: const Color(0xFFF8FAFC), // Slate 50 background
+          surface: const Color(0xFFFAFAFA), // Crisp off-white
+          onSurface: const Color(0xFF171717),
         ),
         useMaterial3: true,
-        fontFamily: 'Roboto',
+        textTheme: textTheme,
         appBarTheme: const AppBarTheme(
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
           elevation: 0,
-        ),
-        cardTheme: const CardThemeData(
-          elevation: 0,
-          margin: EdgeInsets.zero,
         ),
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.dark,
-          surface: const Color(0xFF0F172A), // Slate 900 background
-          onSurface: const Color(0xFFF1F5F9), // Slate 100 text
+          surface: const Color(0xFF0A0A0A), // Deepest black
+          onSurface: const Color(0xFFFAFAFA),
+          surfaceContainerHighest: const Color(0xFF171717), // Slightly elevated
         ),
         useMaterial3: true,
-        fontFamily: 'Roboto',
+        textTheme: textTheme.apply(
+          bodyColor: const Color(0xFFFAFAFA),
+          displayColor: const Color(0xFFFAFAFA),
+        ),
         appBarTheme: const AppBarTheme(
           scrolledUnderElevation: 0,
           backgroundColor: Colors.transparent,
           elevation: 0,
-        ),
-        cardTheme: const CardThemeData(
-          elevation: 0,
-          margin: EdgeInsets.zero,
         ),
       ),
       themeMode: ThemeMode.system, // Respects user's system preference
