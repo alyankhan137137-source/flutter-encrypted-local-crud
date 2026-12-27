@@ -1,5 +1,4 @@
-- `[ ]` Create `SearchDelegate` for notes (`lib/screens/search_delegate.dart`)
-- `[ ]` Create `SettingsScreen` with "Delete All" functionality (`lib/screens/settings_screen.dart`)
-- `[ ]` Create `VaultStatsCard` widget for category breakdown (`lib/widgets/vault_stats_card.dart`)
-- `[ ]` Update `HomeScreen` to integrate Search, Settings, and Stats
-- `[ ]` Verify everything works and push to GitHub
+- `[ ]` Fix nested `Hero` crash in `lib/screens/note_editor_screen.dart`
+- `[ ]` Overhaul `lib/main.dart` theme to a Premium Deep Blue aesthetic
+- `[ ]` Polish `NoteCard` and `VaultStatsCard` to match the $50 app feel
+- `[ ]` Verify application runs without crashes

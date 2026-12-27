@@ -32,7 +32,8 @@ class VaultStatsCard extends StatelessWidget {
             title: 'Total Notes',
             count: notes.length.toString(),
             icon: Icons.auto_awesome_motion_rounded,
-            color: isDark ? theme.colorScheme.onSurface : theme.colorScheme.primary,
+            color: theme.colorScheme.primary,
+            bgColor: theme.colorScheme.primary.withValues(alpha: 0.1),
             isDark: isDark,
           ),
           ...stats.entries.map((entry) {
@@ -41,7 +42,8 @@ class VaultStatsCard extends StatelessWidget {
               title: entry.key,
               count: entry.value.toString(),
               icon: Icons.folder_outlined,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              color: theme.colorScheme.onSurface,
+              bgColor: isDark ? theme.colorScheme.surfaceContainerHighest : Colors.white,
               isDark: isDark,
             );
           }),
@@ -56,6 +58,7 @@ class VaultStatsCard extends StatelessWidget {
     required String count,
     required IconData icon,
     required Color color,
+    required Color bgColor,
     required bool isDark,
   }) {
     final theme = Theme.of(context);
@@ -65,10 +68,10 @@ class VaultStatsCard extends StatelessWidget {
       margin: const EdgeInsets.only(right: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: isDark ? theme.colorScheme.surfaceContainerHighest : Colors.white,
+        color: bgColor,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3),
+          color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2),
         ),
       ),
       child: Column(

@@ -24,8 +24,8 @@ class VaultNotesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Ultra-premium minimalist monochrome palette
-    const seedColor = Color(0xFF171717); // Almost black
+    // Premium Deep Blue Palette ($50 App feel)
+    const seedColor = Color(0xFF1E3A8A); // Royal Blue
 
     final textTheme = GoogleFonts.interTextTheme();
 
@@ -36,8 +36,9 @@ class VaultNotesApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.light,
-          surface: const Color(0xFFFAFAFA), // Crisp off-white
-          onSurface: const Color(0xFF171717),
+          surface: const Color(0xFFF8FAFC), // Slate 50 (clean cool white)
+          onSurface: const Color(0xFF0F172A), // Slate 900
+          primary: const Color(0xFF2563EB), // Blue 600
         ),
         useMaterial3: true,
         textTheme: textTheme,
@@ -51,14 +52,15 @@ class VaultNotesApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: seedColor,
           brightness: Brightness.dark,
-          surface: const Color(0xFF0A0A0A), // Deepest black
-          onSurface: const Color(0xFFFAFAFA),
-          surfaceContainerHighest: const Color(0xFF171717), // Slightly elevated
+          surface: const Color(0xFF020617), // Slate 950 (very deep blue/black)
+          onSurface: const Color(0xFFF8FAFC),
+          surfaceContainerHighest: const Color(0xFF0F172A), // Slate 900 (elevated deep blue)
+          primary: const Color(0xFF3B82F6), // Blue 500
         ),
         useMaterial3: true,
         textTheme: textTheme.apply(
-          bodyColor: const Color(0xFFFAFAFA),
-          displayColor: const Color(0xFFFAFAFA),
+          bodyColor: const Color(0xFFF8FAFC),
+          displayColor: const Color(0xFFF8FAFC),
         ),
         appBarTheme: const AppBarTheme(
           scrolledUnderElevation: 0,
